@@ -12,7 +12,7 @@ hostname SW-1
 boot-start-marker
 boot-end-marker
 !
-enable secret 5 $1$NhjT$I.GLmRv8jFx9ZkRTa2hTn1
+enable secret 5 
 !
 no aaa new-model
 ip subnet-zero
@@ -228,14 +228,14 @@ control-plane
 !
 !
 line con 0
- password faith
+ password 
  login
  stopbits 1
 line vty 0
- password hope
+ password 
  login
 line vty 1 4
- password hope
+ password 
  no login
 line vty 5 15
  no login
