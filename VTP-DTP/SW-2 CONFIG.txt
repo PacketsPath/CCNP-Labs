@@ -15,7 +15,7 @@ hostname SW-2
 boot-start-marker
 boot-end-marker
 !
-enable secret 5 $1$EPw.$YD13irMt/oClRY4sgRtj81
+enable secret 5 
 !
 no aaa new-model
 ip subnet-zero
@@ -237,11 +237,11 @@ control-plane
 !
 !
 line con 0
- password faith
+ password 
  login
  stopbits 1
 line vty 0 4
- password hope
+ password 
  login
 line vty 5 15
  no login
