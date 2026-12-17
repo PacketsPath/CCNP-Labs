@@ -14,7 +14,7 @@ hostname SW-3
 boot-start-marker
 boot-end-marker
 !
-enable secret 5 $1$AOz/$pJRCboWOOXHlhevVFvAN30
+enable secret 5 
 !
 !
 !
@@ -178,10 +178,10 @@ ip http secure-server
 ip sla enable reaction-alerts
 !
 line con 0
- password faith
+ password 
  login
 line vty 0 4
- password hope
+ password 
  login
 line vty 5 15
  no login
