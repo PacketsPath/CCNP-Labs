@@ -1,1 +1,191 @@
+SW-3#show running-config
+Building configuration...
 
+Current configuration : 4168 bytes
+!
+version 12.2
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname SW-3
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 5 $1$AOz/$pJRCboWOOXHlhevVFvAN30
+!
+!
+!
+no aaa new-model
+system mtu routing 1500
+vtp domain CCNP
+vtp mode transparent
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-2756039424
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2756039424
+ revocation-check none
+ rsakeypair TP-self-signed-2756039424
+!
+!
+crypto pki certificate chain TP-self-signed-2756039424
+ certificate self-signed 01
+  3082023D 308201A6 A0030201 02020101 300D0609 2A864886 F70D0101 04050030
+  31312F30 2D060355 04031326 494F532D 53656C66 2D536967 6E65642D 43657274
+  69666963 6174652D 32373536 30333934 3234301E 170D3933 30333031 30303031
+  35325A17 0D323030 31303130 30303030 305A3031 312F302D 06035504 03132649
+  4F532D53 656C662D 5369676E 65642D43 65727469 66696361 74652D32 37353630
+  33393432 3430819F 300D0609 2A864886 F70D0101 01050003 818D0030 81890281
+  8100CA06 94983709 12DF822D 75E44A06 9D55C58E B2EA7010 AAE70CE5 A9FB8E66
+  7EB7B88A D5238BDF B0D49030 2D2842DA C9AED79E F875B11C 02D755E8 42D7E4D0
+  A0E8F1B4 A86CD221 16207456 66DB620A 1AAF78B0 33B8BD94 BD759418 A6B87205
+  08130666 262F88CF 4B443C01 F5470CEF 50EC92C4 6C05E469 FBFFC327 F2B688E1
+  0EFD0203 010001A3 65306330 0F060355 1D130101 FF040530 030101FF 30100603
+  551D1104 09300782 0553572D 332E301F 0603551D 23041830 1680142C 01C336E0
+  48C49B6E 76E4458B B31C1688 730D5C30 1D060355 1D0E0416 04142C01 C336E048
+  C49B6E76 E4458BB3 1C168873 0D5C300D 06092A86 4886F70D 01010405 00038181
+  0061B28D F96C5688 790FC6B4 1A5557F2 BF67A289 9ECA3A05 894BE052 63E3B45A
+  9C95EB93 CFCDA25D 6A2759CC B0BCCF8C CDE7C3DC E1C42AB9 CE23EA42 F21B4D63
+  F6ED4AFD 00589142 AFB44B39 189A6370 408B8658 08D559DE 795BE9A0 AC56438D
+  D67AE736 9D54FCAB 041A6AE7 AB323DDF 2BCE5FD0 F8B4846D 7366690F 7FD37A74 36
+  quit
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+!
+vlan 2
+ name DATA
+!
+vlan 3
+ name VOICE
+!
+vlan 4
+ name SECURITY
+!
+vlan 5
+ name SERVER
+!
+vlan 999
+ name NATIVE
+!
+!
+!
+interface FastEthernet0/1
+ switchport access vlan 2
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ switchport access vlan 2
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+ switchport access vlan 5
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/6
+ switchport access vlan 5
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+ switchport access vlan 4
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/9
+ switchport access vlan 4
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+ switchport access vlan 2
+ switchport mode access
+ switchport voice vlan 3
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/13
+ switchport access vlan 2
+ switchport mode access
+ switchport voice vlan 3
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+ description TRUNK TO SW-2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 2-5,999
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip http server
+ip http secure-server
+ip sla enable reaction-alerts
+!
+line con 0
+ password faith
+ login
+line vty 0 4
+ password hope
+ login
+line vty 5 15
+ no login
+!
+end
+
+SW-3#
