@@ -1,6 +1,7 @@
 SW-2#show running-config
 Building configuration...
-
+ Authentication credentials and cryptographic
+! certificate information intentionally omitted.
 Current configuration : 4482 bytes
 !
 version 12.2
