@@ -13,7 +13,7 @@ hostname SW-1
 boot-start-marker
 boot-end-marker
 !
-enable secret 5 $1$NhjT$I.GLmRv8jFx9ZkRTa2hTn1
+
 !
 no aaa new-model
 ip subnet-zero
