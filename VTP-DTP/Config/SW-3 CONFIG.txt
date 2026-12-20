@@ -1,4 +1,6 @@
 SW-3#show running-config
+ Authentication credentials and cryptographic
+! certificate information intentionally omitted.
 Building configuration...
 
 Current configuration : 4168 bytes
