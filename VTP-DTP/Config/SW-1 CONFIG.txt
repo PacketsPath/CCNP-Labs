@@ -1,6 +1,9 @@
 
 Current configuration : 4340 bytes
 !
+ Authentication credentials and cryptographic
+! certificate information intentionally omitted.
+
 version 12.2
 no service pad
 service timestamps debug datetime msec
