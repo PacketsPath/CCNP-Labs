@@ -95,6 +95,8 @@ Document any problems encountered, their causes, and the fixes tested.
 When I was trying to configure the trunk port I had to define the encapsulation protocol by using the command: 
 switchport trunk encapsulation dot1q on the 4948 cisco switches, I did not need to do that on the 2960 cisco switches. I needed also to define the media type on the 4948 switches with the command: media-type rj45.
 
+While updating my VTP password on the VTP client noticed that it takes 5 mins to have the VTP server advertise the updated VLAN list. Also, you can create a dummy VLAN on the server and then delete it, this is also another unintrusive way to update the VTP client, without rebooting the VTP client switch.  
+
 ## What I Learned
 
 Summarize what DTP and VTP taught me about trunk negotiation and VLAN management.
